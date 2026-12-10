@@ -83,8 +83,8 @@ function render({questions, titles, reasons, fichas, scenes}) {
         (hasAnswer ? 'Incorrecta' : 'Sin responder') + ' · 0 puntos. Respuesta correcta: ' + questions[index][2];
       feedback.textContent += ' Justificación: ' + reasons[index];
     });
-    get('counter').textContent = answered + ' de 20 respondidas' + (graded ? ' · ' + (correct*5) + '/100 puntos' : '');
-    get('score').textContent = graded ? (correct*5) + ' de 100 puntos · ' + (20-answered) + ' sin responder.' : 'Todavía no corregiste la evaluación.';
+    get('counter').textContent = answered + ' de 20 respondidas' + (graded || answered === 0 ? ' · ' + (correct*5) + '/100 puntos' : '');
+    get('score').textContent = graded || answered === 0 ? (correct*5) + ' de 100 puntos · ' + (20-answered) + ' sin responder.' : 'Todavía no corregiste la evaluación.';
   }
   for (const input of form.querySelectorAll('input')) input.checked = answers[input.name.slice(1)] === input.value;
   form.addEventListener('change', ({target}) => {
