@@ -98,7 +98,9 @@ function render({questions, titles, reasons, fichas, scenes}) {
     if (!confirm('¿Reiniciar y borrar tus respuestas de este navegador?')) return;
     answers = {};
     graded = false;
-    form.reset();
+    for (const option of form.querySelectorAll('input[type="radio"]')) {
+      option.checked = false;
+    }
     save();
     refresh();
     exam.querySelector('h1').scrollIntoView();
