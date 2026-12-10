@@ -65,7 +65,7 @@ function render({questions, titles, reasons, fichas, scenes}) {
   exam.innerHTML = '<nav class="bar" aria-label="Herramientas"><strong id="counter" aria-live="polite"></strong><a href="#indice">Índice</a><a href="#fichas">Fichas</a><a href="#repaso">Repaso</a><button id="print" class="secondary">Imprimir A4</button></nav>' +
     '<header class="panel"><p class="eyebrow">UNAHUR · Tecnicatura Universitaria en Viverismo</p><h1>ENFERMEDADES MONO Y POLICÍCLICAS</h1><p>Fundamentos de Sanidad Vegetal · Carlos Arturo d’Albuquerque</p><p class="credit">Guía de estudio basada en los casos del formulario. Consultá las fichas y practicá con los enunciados en su orden original. El avance se guarda en este navegador.</p></header>' +
     '<nav class="panel" id="indice" aria-label="Índice de los 20 casos"><h2>Índice</h2><ol class="index">' + index + '</ol></nav>' + study + '<form id="questions">' + groups +
-    '<section class="panel finish" id="resultado"><h2>Resultado</h2><p id="score" class="summary" role="status">Todavía no corregiste la evaluación.</p><div class="row no-print"><button id="grade" type="button">Corregir repaso</button><button id="reset" class="secondary" type="button">Reiniciar evaluación</button></div></section></form><footer>Universidad Nacional de Hurlingham · Fundamentos de Sanidad Vegetal</footer>';
+    '<section class="panel finish" id="resultado"><h2>Resultado</h2><p id="score" class="summary" role="status">Todavía no corregiste la evaluación.</p><div class="row no-print"><button id="grade" type="button">Corregir repaso</button><button id="restart-evaluation" class="secondary" type="button">Reiniciar evaluación</button></div></section></form><footer>Universidad Nacional de Hurlingham · Fundamentos de Sanidad Vegetal</footer>';
   const form = get('questions');
   const cards = [...form.querySelectorAll('fieldset')];
   function refresh() {
@@ -94,7 +94,7 @@ function render({questions, titles, reasons, fichas, scenes}) {
   });
   get('print').addEventListener('click',()=>window.print());
   get('grade').addEventListener('click', () => { graded = true; save(); refresh(); });
-  get('reset').addEventListener('click', () => {
+  get('restart-evaluation').addEventListener('click', () => {
     if (!confirm('¿Reiniciar y borrar tus respuestas de este navegador?')) return;
     answers = {};
     graded = false;
